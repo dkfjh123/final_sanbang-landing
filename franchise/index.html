@@ -251,6 +251,8 @@
       .btn-dark{width:100%;font-size:19px;min-height:58px}
       .btn:disabled{cursor:progress;opacity:.65}
       .form-note{text-align:center;margin-top:10px}
+      #formSlot:not(.open){min-height:820px}
+      .form-wait{color:var(--body);text-align:center;padding-top:60px}
       .form-fail{margin:14px 0;color:#a32b10;font-weight:650}
       .ok .done{font-size:26px;font-weight:760;margin:0 0 10px}
       .ok-btns{margin-top:20px}
@@ -496,41 +498,29 @@
         .brand{font-size:17px}
       }
       /* 업종변경 첫 화면: 같은 자리에서 여름 상 → 겨울 상 → 매장으로 바뀐다 */
-      body:not(.startup) .top{position:absolute;inset:0 0 auto;z-index:3;color:#fffaf1;border-color:#fffaf11f}
-      body:not(.startup) .routes{background:#0e0b0999}
-      body:not(.startup) .routes button{color:#e6d8c8}
-      body:not(.startup) .routes button:hover{background:#fffaf11f}
-      body:not(.startup) .routes button[aria-pressed=true]{background:#fffaf1;color:#281506}
-      body:not(.startup) .routes button[aria-pressed=true] svg{color:var(--brand)}
-      body:not(.startup) nav a:hover{color:#ffbf79}
-      body:not(.startup) .cta.small,.scene .cta{background:#ffcc83;color:#281506}
-      body:not(.startup) .cta.small:hover,.scene .cta:hover{background:#ffdba6}
-      .scene{--fade:.8s cubic-bezier(.3,.1,.2,1);position:relative;isolation:isolate;overflow:hidden;min-height:clamp(660px,100svh,1000px);padding-top:75px;background:#201711;color:#fffaf1}
-      .scene :focus-visible,body:not(.startup) .top :focus-visible{outline-color:#ffbf79}
-      .scene .cool{position:absolute;inset:0;z-index:-3;background:#172022;opacity:0;transition:opacity var(--fade)}
-      .scene[data-scene=summer] .cool{opacity:1}
-      .stage{position:absolute;z-index:-2;right:0;bottom:0;height:100%;aspect-ratio:1601/1623;max-width:66%;-webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}
-      .stage:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#17120fd9,#17120f66 16%,transparent 36%);pointer-events:none}
+      body:not(.startup) .top{position:absolute;inset:0 0 auto;z-index:3}
+      .scene{--fade:.8s cubic-bezier(.3,.1,.2,1);position:relative;isolation:isolate;overflow:hidden;min-height:clamp(660px,100svh,1000px);padding-top:75px;background:#f8f1e3}
+      .stage{position:absolute;z-index:-2;right:0;bottom:0;height:100%;aspect-ratio:1601/1623;max-width:66%;-webkit-mask:linear-gradient(90deg,transparent 10%,#000 42%);mask:linear-gradient(90deg,transparent 10%,#000 42%)}
+      .stage:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#f8f1e3 3%,#f8f1e3b3 12%,transparent 34%);pointer-events:none}
       .view{position:absolute;inset:0;width:100%;height:100%;object-position:100% 50%;opacity:0;transition:opacity var(--fade)}
       [data-scene=summer] .view.summer,[data-scene=winter] .view.winter,[data-scene=store] .view.store{opacity:1}
-      .view.summer{filter:brightness(.92)}
-      .katsu{position:absolute;z-index:-1;right:0;bottom:-7%;width:min(31vw,52vh,520px);height:auto;filter:drop-shadow(-14px 18px 22px #0009);transition:opacity var(--fade),transform var(--fade)}
+      .view.summer{filter:brightness(1.1)}
+      .view.winter{filter:brightness(1.08)}
+      .view.store{filter:brightness(1.12)}
+      .katsu{position:absolute;z-index:-1;right:0;bottom:-7%;width:min(31vw,52vh,520px);height:auto;filter:drop-shadow(-10px 14px 18px #2b190b73);transition:opacity var(--fade),transform var(--fade)}
       [data-scene=store] .katsu{opacity:0;transform:translateX(12%)}
       .scene-copy{padding:clamp(26px,6.5vh,76px) 0 128px max(6vw,(100vw - var(--wrap))/2);max-width:calc(max(6vw,(100vw - var(--wrap))/2) + 700px)}
-      .scene .eyebrow{color:#e6d8c8}
       .scene h1{font-family:Paperlogy,Pretendard,sans-serif;font-weight:700;font-size:clamp(42px,min(5.1vw,9vh),80px);line-height:1.2;letter-spacing:-.055em;margin:16px 0 22px}
       .scene h1 span{display:block}
-      .scene h1 em{display:block;margin:0;color:#ffbf79}
-      .scene .intro{color:#e6d8c8;font-size:clamp(17px,1.3vw,19px)}
-      .scene .hero-actions>span{color:#e6d8c8}
-      .scene .sign-hint{color:#ffdcae}
+      .scene h1 em{display:block;margin:0}
+      .scene .intro{font-size:clamp(17px,1.3vw,19px)}
       .scenes{position:absolute;left:max(6vw,(100vw - var(--wrap))/2);bottom:34px;display:flex;align-items:center;gap:22px}
-      .pick{position:relative;display:grid;grid-template-columns:repeat(3,84px);padding:5px;border-radius:999px;background:#0e0b09b8}
-      .pick i{position:absolute;inset:5px auto 5px 5px;width:84px;border-radius:999px;background:#fffaf1;transition:transform .45s cubic-bezier(.3,.1,.2,1)}
+      .pick{position:relative;display:grid;grid-template-columns:repeat(3,84px);padding:5px;border-radius:999px;background:#fffaf1;box-shadow:0 2px 14px #3d2e2026}
+      .pick i{position:absolute;inset:5px auto 5px 5px;width:84px;border-radius:999px;background:#31251d;transition:transform .45s cubic-bezier(.3,.1,.2,1)}
       [data-scene=winter] .pick i{transform:translateX(100%)}
       [data-scene=store] .pick i{transform:translateX(200%)}
       .pick button{position:relative;min-height:44px;font-weight:680;font-size:17px;border-radius:999px;transition:color .3s}
-      .pick [aria-pressed=true]{color:#281506}
+      .pick [aria-pressed=true]{color:var(--paper)}
       #scene-name{font-size:17px;font-weight:560}
       @media(max-width:760px),(max-aspect-ratio:1/1){
         .scene{display:flex;flex-direction:column;min-height:0}
@@ -538,10 +528,10 @@
         .scene h1{font-size:clamp(33px,10.3vw,68px);margin:11px 0 12px}
         .scene .intro{font-size:clamp(14px,4vw,18px);line-height:1.6}
         .stage{position:relative;width:100%;max-width:none;height:clamp(330px,96vw,620px);aspect-ratio:auto;margin-top:-26px;-webkit-mask:linear-gradient(180deg,transparent 2%,#000 30%);mask:linear-gradient(180deg,transparent 2%,#000 30%)}
-        .stage:after{background:linear-gradient(0deg,#17120fd9,transparent 30%)}
+        .stage:after{background:linear-gradient(0deg,#17120fb3,transparent 24%)}
         .katsu{width:min(41vw,300px);bottom:20px}
         .scenes{left:5.5%;bottom:18px;gap:10px;flex-direction:column-reverse;align-items:flex-start}
-        #scene-name{font-size:15px;text-shadow:0 1px 8px #000}
+        #scene-name{font-size:15px;color:#fff;text-shadow:0 1px 8px #000}
         .pick{grid-template-columns:repeat(3,72px)}
         .pick i{width:72px}
       }
@@ -575,7 +565,6 @@
     </header>
     <main id="content">
       <section class="scene" data-switch data-scene="summer" aria-labelledby="scene-title">
-        <div class="cool"></div>
         <div class="scene-copy">
           <p class="eyebrow">1971년 제주 모슬포에서 시작한 밀냉면집</p>
           <h1 id="scene-title"><em>업종변경,</em> <span>쓰던 설비는 가능한 한</span> <span>추가 비용 없이</span></h1>
@@ -858,6 +847,8 @@
             <a class="menu-help" href="https://sanbangjeju.com/partner/?path=consult#apply" target="_blank" rel="noopener noreferrer" data-cta="form-menu" data-partner aria-label="내 간판 유지하고 메뉴 도입 상담, 새 창">내 간판 유지하고 메뉴 도입 상담<svg class="icon" aria-hidden="true" style="transform:rotate(-45deg)"><use href="#arrow"/></svg></a>
           </div>
           <div class="formwrap" data-clarity-mask="true">
+            <div id="formSlot"><p class="form-wait">신청서를 여는 중입니다.<br />열리지 않으면 아래 카카오톡이나 전화로 문의해 주세요.</p></div>
+            <template id="formTemplate">
             <form id="form" method="post" action="#apply" onsubmit="return false">
               <div class="fgrid">
                 <div class="field full">
@@ -951,6 +942,7 @@
             <button type="submit" class="btn btn-dark" id="submitBtn" disabled>업종변경 상담 신청하기</button>
             <p class="form-note">광고 · 홍보 메시지는 보내지 않습니다.</p>
           </form>
+            </template>
 
           <div class="ok" id="okBox" tabindex="-1" role="status" hidden>
             <div class="done">신청이 접수되었습니다.</div>
@@ -1080,6 +1072,10 @@
 
       const one = selector => document.querySelector(selector);
       const all = selector => [...document.querySelectorAll(selector)];
+      // 인스타·페북 앱 브라우저가 열자마자 입력칸을 찾아 자동 입력을 띄우고 화면을 내리는 것을 막는다.
+      // 신청서는 상담 칸이 보이거나 상담 버튼을 누를 때 페이지에 넣는다.
+      const formSlot = one("#formSlot");
+      formSlot.append(one("#formTemplate").content);
       const form = one("#form"), btn = one("#submitBtn"), fail = one("#formFail");
       const situation = one("#f-type");
       const ads = new URLSearchParams(location.search);
@@ -1374,6 +1370,17 @@
       addEventListener("resize", updateDock);
       showRoute(initialRoute, names[initialRoute], false);
       track("consult_view");
+      form.remove();
+      function openForm() {
+        if (form.isConnected) return;
+        formSlot.replaceChildren(form);
+        formSlot.classList.add("open");
+        formWatch.disconnect();
+      }
+      const formWatch = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) openForm(); });
+      formWatch.observe(formSlot);
+      document.addEventListener("click", e => { if (e.target.closest('a[href="#apply"]')) openForm(); }, true);
+      if (location.hash === "#apply") openForm();
     </script>
   </body>
 </html>
