@@ -147,6 +147,20 @@
       .set-lineup img{border-radius:10px;width:100%;height:auto;aspect-ratio:1.18;object-position:50% 78%}
       .set-lineup figcaption{font-size:clamp(16px,1.32vw,20px);text-align:center;margin-top:12px;font-weight:625}
       .set-lineup span{position:absolute;right:8px;top:8px;padding:4px 9px;border-radius:5px;background:#8a2b10;color:white;font-weight:700;font-size:13px}
+      .set-lineup button{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation}
+      .set-lineup button:before{content:"+";position:absolute;z-index:1;left:8px;top:8px;width:28px;height:28px;border-radius:50%;background:#1d1108cc;color:#fff;font:600 20px/27px sans-serif;text-align:center}
+      .set-lineup button:after{content:"";position:absolute;inset:0}
+      .zoom{width:min(560px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:0;border:0;border-radius:14px;background:var(--paper);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+      .zoom::backdrop{background:#120b07d9}
+      .zoom img{display:block;width:100%;height:auto;object-fit:cover}
+      .zoom .dish{aspect-ratio:4/3}
+      .zoom .dish[data-food=janchi]{object-position:50% 85%}
+      .zoom .side{aspect-ratio:2/1;margin-top:4px}
+      .zoom-text{padding:18px 20px 22px}
+      .zoom-text h3{font-size:24px}
+      .zoom-text p{margin-top:8px;font-size:16px;line-height:1.5;color:var(--body)}
+      .zoom-close{position:sticky;z-index:1;top:10px;float:right;width:48px;height:48px;margin:10px 10px -58px 0;padding:0;border:0;border-radius:50%;background:#1d1108d9;color:#fff;font:400 30px/46px sans-serif;cursor:pointer}
+      html:has(.zoom[open]){overflow:hidden}
       .history-text,.stores{grid-template-columns:1fr 1fr;gap:28px;align-items:end}
       .history .desc{max-width:535px}
       .stores{margin-top:44px}
@@ -741,11 +755,11 @@
             <a class="inline" href="#kitchen" data-cta="set-kitchen"><span data-switch>내 주방에 필요한 설비 보기</span><span data-start>점포를 고를 때 확인할 것</span><svg class="icon"><use href="#arrow"/></svg></a>
           </div>
           <div class="set-lineup">
-            <figure><img src="../assets/web/set-mil.webp" width="200" height="200" alt="물밀냉면과 등심 돈까스" loading="lazy" /><figcaption>밀냉면 정식</figcaption></figure>
-            <figure><img src="../assets/web/set-bibim.webp" width="200" height="200" alt="비빔밀냉면과 등심 돈까스" loading="lazy" /><figcaption>비빔밀냉면 정식</figcaption><span>매운맛 선택</span></figure>
-            <figure><img src="../assets/web/set-janchi.webp" width="200" height="200" alt="따뜻한 잔치국수와 등심 돈까스" loading="lazy" /><figcaption>잔치국수 정식</figcaption></figure>
-            <figure><img src="../assets/web/set-jeyuk.webp" width="200" height="200" alt="제육덮밥과 등심 돈까스" loading="lazy" /><figcaption>제육덮밥 정식</figcaption></figure>
-            <figure><img src="../assets/web/set-stew.webp" width="200" height="200" alt="돼지김치찌개와 밥, 등심 돈까스" loading="lazy" /><figcaption>김치찌개 정식</figcaption><span>겨울 한정</span></figure>
+            <figure><button type="button" data-zoom="mil" aria-label="밀냉면 정식 사진 크게 보기"><img src="../assets/web/set-mil.webp" width="200" height="200" alt="물밀냉면과 등심 돈까스" loading="lazy" /></button><figcaption>밀냉면 정식</figcaption></figure>
+            <figure><button type="button" data-zoom="bibim" aria-label="비빔밀냉면 정식 사진 크게 보기"><img src="../assets/web/set-bibim.webp" width="200" height="200" alt="비빔밀냉면과 등심 돈까스" loading="lazy" /></button><figcaption>비빔밀냉면 정식</figcaption><span>매운맛 선택</span></figure>
+            <figure><button type="button" data-zoom="janchi" aria-label="잔치국수 정식 사진 크게 보기"><img src="../assets/web/set-janchi.webp" width="200" height="200" alt="따뜻한 잔치국수와 등심 돈까스" loading="lazy" /></button><figcaption>잔치국수 정식</figcaption></figure>
+            <figure><button type="button" data-zoom="jeyuk" aria-label="제육덮밥 정식 사진 크게 보기"><img src="../assets/web/set-jeyuk.webp" width="200" height="200" alt="제육덮밥과 등심 돈까스" loading="lazy" /></button><figcaption>제육덮밥 정식</figcaption></figure>
+            <figure><button type="button" data-zoom="stew" aria-label="김치찌개 정식 사진 크게 보기"><img src="../assets/web/set-stew.webp" width="200" height="200" alt="돼지김치찌개와 밥, 등심 돈까스" loading="lazy" /></button><figcaption>김치찌개 정식</figcaption><span>겨울 한정</span></figure>
           </div>
         </div>
       </section>
@@ -987,6 +1001,15 @@
       </div>
     </footer>
 
+    <dialog class="zoom" id="zoom" aria-labelledby="zoom-title">
+      <button type="button" class="zoom-close" id="zoom-close" aria-label="사진 닫기">&times;</button>
+      <img class="dish" id="zoom-dish" alt="" width="1200" height="900" />
+      <img class="side" id="zoom-side" alt="등심 돈까스와 양배추 겉절이, 소스" width="1400" height="781" />
+      <div class="zoom-text">
+        <h3 id="zoom-title"></h3>
+        <p id="zoom-note"></p>
+      </div>
+    </dialog>
     <div class="dock" id="dock">
       <div class="in">
         <div class="dock-copy">
@@ -1183,6 +1206,24 @@
         one(".food-note").textContent = b.querySelector("small").textContent;
         track("menu_view", {menu_name:food});
       });
+      const zoom = one("#zoom");
+      all("[data-zoom]").forEach(b => b.onclick = () => {
+        const food = b.dataset.zoom;
+        const [photo, name] = meals[food];
+        const dish = one("#zoom-dish");
+        dish.removeAttribute("src");
+        dish.dataset.food = food;
+        dish.src = "../assets/web/" + (food === "janchi" ? "hero-winter" : photo) + ".webp";
+        dish.alt = name;
+        one("#zoom-side").src = "../assets/web/fr-cutlet.webp";
+        one("#zoom-title").textContent = b.closest("figure").querySelector("figcaption").textContent;
+        one("#zoom-note").textContent = name + "에 등심 돈까스를 곁들입니다." + (food === "stew" ? " 겨울 한정 메뉴입니다." : "") + " 메뉴와 돈까스를 각각 담은 사진입니다.";
+        zoom.showModal();
+        zoom.scrollTop = 0;
+        track("menu_zoom", {menu_name:food});
+      });
+      one("#zoom-close").onclick = () => zoom.close();
+      zoom.addEventListener("click", e => { if (e.target === zoom) zoom.close(); });
       const checks = {
         area:["store-jeju","산방식당 제주점 외관","점심 손님이 어디서 오는지 봅니다.","관심 있는 동네를 알려주세요. 가까운 일터에서 점심을 먹으러 오는지, 가족이 함께 찾는 곳인지 살펴봅니다.","짧은 점심엔 밀냉면 한 그릇, 여럿이 오는 자리엔 면과 밥을 나눠 고를 수 있는 정식 구성을 검토합니다.","동네만 정했는데 상담해도 될까요?"],
         candidate:["noodle-pull","산방식당의 면을 손으로 늘리는 모습","면을 삶고 헹굴 자리를 봅니다.","층수와 대략적인 면적을 알려주세요. 면솥 옆에 물을 빼고 찬물로 면을 헹굴 공간이 있는지 확인합니다.","돈까스도 함께 내려면 튀김기를 둘 자리와 환기 경로가 필요합니다. 공사가 필요한 부분은 따로 짚어봅니다.","계약 전에 주방에서 뭘 봐야 하죠?"],
