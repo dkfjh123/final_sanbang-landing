@@ -32,6 +32,7 @@
 
     <style>
       @font-face{font-family:Pretendard;src:url("../assets/fonts/PretendardVariable-franchise.woff2") format("woff2");font-weight:45 930;font-display:swap}
+      @font-face{font-family:Paperlogy;src:url("../assets/fonts/paperlogy/Paperlogy-7Bold.woff2") format("woff2");font-weight:700;font-display:swap}
       :root{--paper:#fbf7ee;--ink:#251e18;--brand:#b63c19;--body:#544b42;--line:#dcd4c7;--tan:#efe7d7;--gold:#ffc786;--wrap:1184px}
       *{box-sizing:border-box}
       html{scroll-padding:8px 0 100px}
@@ -480,6 +481,57 @@
         .caption>div.arrows{gap:6px}
         .brand{font-size:17px}
       }
+      /* 업종변경 첫 화면: 같은 자리에서 여름 상 → 겨울 상 → 매장으로 바뀐다 */
+      body:not(.startup) .top{position:absolute;inset:0 0 auto;z-index:3;color:#fffaf1;border-color:#fffaf11f}
+      body:not(.startup) .routes{background:#0e0b0999}
+      body:not(.startup) .routes button{color:#e6d8c8}
+      body:not(.startup) .routes button:hover{background:#fffaf11f}
+      body:not(.startup) .routes button[aria-pressed=true]{background:#fffaf1;color:#281506}
+      body:not(.startup) .routes button[aria-pressed=true] svg{color:var(--brand)}
+      body:not(.startup) nav a:hover{color:#ffbf79}
+      body:not(.startup) .cta.small,.scene .cta{background:#ffcc83;color:#281506}
+      body:not(.startup) .cta.small:hover,.scene .cta:hover{background:#ffdba6}
+      .scene{--fade:.8s cubic-bezier(.3,.1,.2,1);position:relative;isolation:isolate;overflow:hidden;min-height:clamp(660px,100svh,1000px);padding-top:75px;background:#201711;color:#fffaf1}
+      .scene :focus-visible,body:not(.startup) .top :focus-visible{outline-color:#ffbf79}
+      .scene .cool{position:absolute;inset:0;z-index:-3;background:#172022;opacity:0;transition:opacity var(--fade)}
+      .scene[data-scene=summer] .cool{opacity:1}
+      .stage{position:absolute;z-index:-2;right:0;bottom:0;height:100%;aspect-ratio:1601/1623;max-width:66%;-webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}
+      .stage:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#17120fd9,#17120f66 16%,transparent 36%);pointer-events:none}
+      .view{position:absolute;inset:0;width:100%;height:100%;object-position:100% 50%;opacity:0;transition:opacity var(--fade)}
+      [data-scene=summer] .view.summer,[data-scene=winter] .view.winter,[data-scene=store] .view.store{opacity:1}
+      .view.summer{filter:brightness(.92)}
+      .katsu{position:absolute;z-index:-1;right:0;bottom:-7%;width:min(31vw,52vh,520px);height:auto;filter:drop-shadow(-14px 18px 22px #0009);transition:opacity var(--fade),transform var(--fade)}
+      [data-scene=store] .katsu{opacity:0;transform:translateX(12%)}
+      .scene-copy{padding:clamp(26px,6.5vh,76px) 0 128px max(6vw,(100vw - var(--wrap))/2);max-width:calc(max(6vw,(100vw - var(--wrap))/2) + 700px)}
+      .scene .eyebrow{color:#e6d8c8}
+      .scene h1{font-family:Paperlogy,Pretendard,sans-serif;font-weight:700;font-size:clamp(42px,min(5.1vw,9vh),80px);line-height:1.2;letter-spacing:-.055em;margin:16px 0 22px}
+      .scene h1 span{display:block}
+      .scene h1 em{display:block;margin:0;color:#ffbf79}
+      .scene .intro{color:#e6d8c8;font-size:clamp(17px,1.3vw,19px)}
+      .scene .hero-actions>span{color:#e6d8c8}
+      .scene .sign-hint{color:#ffdcae}
+      .scenes{position:absolute;left:max(6vw,(100vw - var(--wrap))/2);bottom:34px;display:flex;align-items:center;gap:22px}
+      .pick{position:relative;display:grid;grid-template-columns:repeat(3,84px);padding:5px;border-radius:999px;background:#0e0b09b8}
+      .pick i{position:absolute;inset:5px auto 5px 5px;width:84px;border-radius:999px;background:#fffaf1;transition:transform .45s cubic-bezier(.3,.1,.2,1)}
+      [data-scene=winter] .pick i{transform:translateX(100%)}
+      [data-scene=store] .pick i{transform:translateX(200%)}
+      .pick button{position:relative;min-height:44px;font-weight:680;font-size:17px;border-radius:999px;transition:color .3s}
+      .pick [aria-pressed=true]{color:#281506}
+      #scene-name{font-size:17px;font-weight:560}
+      @media(max-width:760px),(max-aspect-ratio:1/1){
+        .scene{display:flex;flex-direction:column;min-height:0}
+        .scene-copy{padding:22px 5.5% 0;max-width:none}
+        .scene h1{font-size:clamp(33px,10.3vw,68px);margin:11px 0 12px}
+        .scene .intro{font-size:clamp(14px,4vw,18px);line-height:1.6}
+        .stage{position:relative;width:100%;max-width:none;height:clamp(330px,96vw,620px);aspect-ratio:auto;margin-top:-26px;-webkit-mask:linear-gradient(180deg,transparent 2%,#000 30%);mask:linear-gradient(180deg,transparent 2%,#000 30%)}
+        .stage:after{background:linear-gradient(0deg,#17120fd9,transparent 30%)}
+        .katsu{width:min(41vw,300px);bottom:20px}
+        .scenes{left:5.5%;bottom:18px;gap:10px;flex-direction:column-reverse;align-items:flex-start}
+        #scene-name{font-size:15px;text-shadow:0 1px 8px #000}
+        .pick{grid-template-columns:repeat(3,72px)}
+        .pick i{width:72px}
+      }
+      @media(max-width:760px){.scene{padding-top:118px}}
       @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
     </style>
   </head>
@@ -508,14 +560,40 @@
       </div>
     </header>
     <main id="content">
-      <section class="hero" aria-labelledby="hero-title">
+      <section class="scene" data-switch data-scene="summer" aria-labelledby="scene-title">
+        <div class="cool"></div>
+        <div class="scene-copy">
+          <p class="eyebrow">1971년 제주 모슬포에서 시작한 밀냉면집</p>
+          <h1 id="scene-title"><em>업종변경,</em> <span>쓰던 설비는 가능한 한</span> <span>추가 비용 없이</span></h1>
+          <p class="intro">현장을 확인한 뒤 쓸 수 있는 설비는 그대로 씁니다.<br />교육비 등 그 밖의 비용은 상담에서 안내합니다.</p>
+          <div class="hero-actions">
+            <a class="cta" href="#apply" data-cta="hero">내 가게 업종변경 상담받기<svg class="icon"><use href="#arrow"/></svg></a>
+            <span>제주 지역 제외</span>
+          </div>
+          <a class="sign-hint" href="#sign" data-cta="sign-options">내 간판 그대로 메뉴만 도입하고 싶다면<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="stage">
+          <img class="view summer" fetchpriority="high" src="../assets/web/hero-summer.webp" alt="놋그릇에 담은 제주식 밀냉면" width="1601" height="1623" />
+          <img class="view winter" src="../assets/web/hero-winter.webp" alt="따뜻한 멸치 육수의 잔치국수" width="1601" height="1623" />
+          <video class="view store" id="stores" src="../assets/web/hero-stores.mp4" poster="../assets/web/hero-stores-poster.webp" muted playsinline loop preload="none" aria-label="모슬포 본점, 제주점, 서울 상공회의소점의 손님들과 매장 안 모습"></video>
+        </div>
+        <img class="katsu" src="../assets/web/hero-katsu.webp" alt="등심 돈까스와 양배추 겉절이, 소스" width="1100" height="960" />
+        <div class="scenes">
+          <div class="pick" role="group" aria-label="보고 싶은 장면"><i></i>
+            <button type="button" data-go="summer" aria-pressed="true">여름</button>
+            <button type="button" data-go="winter" aria-pressed="false">겨울</button>
+            <button type="button" data-go="store" aria-pressed="false">매장</button>
+          </div>
+          <p id="scene-name">제주식 밀냉면과 등심 돈까스</p>
+        </div>
+      </section>
+      <section class="hero" data-start aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow">1971년 제주 모슬포에서 시작한 밀냉면집</p>
-          <h1 id="hero-title" aria-live="polite" aria-atomic="true"><em><span data-switch>업종변경,</span><span data-start>신규창업,</span><svg class="stroke" viewBox="0 0 273 18" aria-hidden="true" preserveAspectRatio="none"><path d="M2 13Q88 -2 199 3Q241 4 267 9C202 7 129 6 37 14L3 17ZM76 14Q172 5 251 12Q162 10 76 16Z"/></svg></em><br /><span data-switch>쓰던 설비는<br />가능한 한<br />추가 비용 없이</span><span data-start>점포를 정하기 전<br />뭘 먼저 볼까요?</span></h1>
-          <p class="intro" data-switch>제주 밀냉면부터 잔치국수와 등심 돈까스까지.<br />현장을 확인한 뒤 쓸 수 있는 설비는 그대로 씁니다.<br />교육비 등 그 밖의 비용은 상담에서 안내합니다.<br />추가 메뉴와 영업시간은 사장님이 정하세요.</p>
-          <p class="intro" data-start>제주 밀냉면에 어떤 메뉴를 더할지,<br />몇 시에 문을 열고 닫을지 사장님이 정하세요.<br />점포가 없어도 희망 지역부터 상담할 수 있습니다.</p>
+          <h1 id="hero-title" aria-live="polite" aria-atomic="true"><em>신규창업,<svg class="stroke" viewBox="0 0 273 18" aria-hidden="true" preserveAspectRatio="none"><path d="M2 13Q88 -2 199 3Q241 4 267 9C202 7 129 6 37 14L3 17ZM76 14Q172 5 251 12Q162 10 76 16Z"/></svg></em><br />점포를 정하기 전<br />뭘 먼저 볼까요?</h1>
+          <p class="intro">제주 밀냉면에 어떤 메뉴를 더할지,<br />몇 시에 문을 열고 닫을지 사장님이 정하세요.<br />점포가 없어도 희망 지역부터 상담할 수 있습니다.</p>
           <div class="hero-actions">
-            <a class="cta" href="#apply" data-cta="hero"><span data-switch>내 가게 업종변경 상담받기</span><span data-start>신규창업 상담받기</span><svg class="icon"><use href="#arrow"/></svg></a>
+            <a class="cta" href="#apply" data-cta="hero">신규창업 상담받기<svg class="icon"><use href="#arrow"/></svg></a>
             <span>제주 지역 제외</span>
           </div>
           <a class="sign-hint" href="#sign" data-cta="sign-options">내 간판 그대로 메뉴만 도입하고 싶다면<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -528,7 +606,7 @@
           </svg>
         </div>
         <div class="show" role="group" aria-label="산방식당 대표 메뉴 사진">
-          <img id="feature" fetchpriority="high" src="../assets/web/fr-mil.webp" alt="놋그릇에 담은 제주식 밀냉면" width="1200" height="900"/>
+          <img id="feature" loading="lazy" src="../assets/web/fr-mil.webp" alt="놋그릇에 담은 제주식 밀냉면" width="1200" height="900"/>
           <div class="caption">
             <div aria-live="polite" aria-atomic="true"><span id="dish-count">01 / 03</span><strong id="dish-name">제주식 밀냉면</strong></div>
             <div class="arrows">
@@ -680,8 +758,8 @@
           <p class="desc">1971년 제주 모슬포에서 아버지가 문을 열고 아들이 이어받았습니다. 멸치와 생강을 끓여 낸 육수, 고운 고춧가루로 만든 비빔장. 물밀냉면과 비빔밀냉면, 수육은 지금도 산방식당을 대표합니다.</p>
         </div>
         <div class="stores">
-          <figure><video controls muted playsinline preload="metadata" aria-label="산방식당 제주점 매장 영상" poster="../assets/web/queue-1-poster.webp" src="../assets/web/queue-1.mp4"></video><figcaption>제주점</figcaption></figure>
-          <figure><video controls muted playsinline preload="metadata" aria-label="산방식당 서울 대한상공회의소점 매장 영상" poster="../assets/web/queue-2-poster.webp" src="../assets/web/queue-2.mp4"></video><figcaption>서울 대한상공회의소점</figcaption></figure>
+          <figure><video controls muted playsinline preload="metadata" aria-label="산방식당 제주점 매장 영상" poster="../assets/web/queue-1-poster.webp?v=1216" src="../assets/web/queue-1.mp4?v=1216"></video><figcaption>제주점</figcaption></figure>
+          <figure><video controls muted playsinline preload="metadata" aria-label="산방식당 서울 대한상공회의소점 매장 영상" poster="../assets/web/queue-2-poster.webp?v=1216" src="../assets/web/queue-2.mp4?v=1216"></video><figcaption>서울 대한상공회의소점</figcaption></figure>
         </div>
       </section>
       <section class="space kitchen" id="kitchen" aria-labelledby="kitchen-title">
@@ -1217,12 +1295,37 @@
         showRoute(target, situation.value, changed);
         if (changed) track("consult_type_change");
       };
+      const scene = one(".scene"), stores = one("#stores"), sceneName = one("#scene-name");
+      const sceneNames = {summer:"제주식 밀냉면과 등심 돈까스", winter:"따뜻한 잔치국수와 등심 돈까스", store:"모슬포 본점"};
+      const shops = [[0,"모슬포 본점"],[3.12,"제주점"],[5.37,"서울 상공회의소점"],[9.79,"산방식당 매장 안"]];
+      let sceneTimer, sceneSeen = false;
+      function showScene(name) {
+        clearTimeout(sceneTimer);
+        scene.dataset.scene = name;
+        sceneName.textContent = sceneNames[name];
+        all("[data-go]").forEach(b => b.setAttribute("aria-pressed", b.dataset.go === name));
+        if (name === "store") { stores.currentTime = 0; stores.play().catch(() => {}); }
+        else stores.pause();
+      }
+      all("[data-go]").forEach(b => b.onclick = () => showScene(b.dataset.go));
+      stores.ontimeupdate = () => {
+        if (scene.dataset.scene !== "store") return;
+        const shop = shops.filter(s => s[0] <= stores.currentTime).pop()[1];
+        if (sceneName.textContent !== shop) sceneName.textContent = shop;
+      };
+      new IntersectionObserver(([entry]) => {
+        if (scene.dataset.scene === "store") entry.isIntersecting ? stores.play().catch(() => {}) : stores.pause();
+        if (!entry.isIntersecting || sceneSeen) return;
+        sceneSeen = true;
+        if (scene.dataset.scene === "summer" && !matchMedia("(prefers-reduced-motion:reduce)").matches)
+          sceneTimer = setTimeout(() => showScene("winter"), 2800);
+      }).observe(scene);
       const dock = one("#dock");
-      const heroActions = one(".hero-actions"), kitchen = one("#kitchen"), apply = one("#apply"), sign = one("#sign");
+      const heroActions = all(".hero-actions"), kitchen = one("#kitchen"), apply = one("#apply"), sign = one("#sign");
       function updateDock() {
         const options = sign.getBoundingClientRect();
         const choosingSign = options.top < innerHeight && options.bottom > 0;
-        const visible = !choosingSign && heroActions.getBoundingClientRect().bottom < 0 && apply.getBoundingClientRect().top > innerHeight;
+        const visible = !choosingSign && heroActions.find(el=>el.offsetParent).getBoundingClientRect().bottom < 0 && apply.getBoundingClientRect().top > innerHeight;
         dock.classList.toggle("on", visible);
         dock.classList.toggle("at-kitchen", kitchen.getBoundingClientRect().top < innerHeight / 2);
       }
